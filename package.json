@@ -1,0 +1,23 @@
+{
+  "name": "agent-lab",
+  "version": "0.0.1",
+  "description": "A TypeScript SDK for a main agent and five research-based LLM subagents.",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "types": "./dist/index.d.ts",
+  "files": ["dist", "example", "README.md", "FRAMEWORK_SPEC.md"],
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test",
+    "example": "npm run build --silent && node example/server.mjs",
+    "playground": "npm run example --",
+    "prepack": "npm run build"
+  },
+  "devDependencies": { "typescript": "5.9.3" }
+}

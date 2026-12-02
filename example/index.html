@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f5f5f8">
+  <title>Agent playground · Agent Lab</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.mjs"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="logo" aria-hidden="true"><i></i><i></i><i></i></span>Agent Lab</div>
+    <span class="crumb">/ &nbsp; Examples</span>
+    <span class="runtime" id="runtime" hidden></span>
+  </header>
+  <main>
+    <header class="intro">
+      <h1>Agent playground</h1>
+      <p id="intro" role="status">Connecting to the playground…</p>
+    </header>
+    <div class="workspace" id="workspace" hidden>
+      <aside>
+        <h2 class="overline">Example scenarios</h2>
+        <nav id="catalog" aria-label="Example scenarios"></nav>
+      </aside>
+      <div class="workbench">
+        <section class="panel config" aria-labelledby="agent-name">
+          <header class="agent-head"><div id="avatar"></div><div><h2 id="agent-name"></h2><p id="purpose"></p></div></header>
+          <div class="policy-line"><strong>Safety policy</strong><span id="rule"></span></div>
+          <form id="run-form">
+            <label id="prompt-label" for="prompt">Your request</label>
+            <textarea id="prompt" name="request" rows="2" aria-describedby="request-context request-expectation" required disabled></textarea>
+            <details id="examples">
+              <summary>Example prompts</summary>
+              <div id="suggestions"></div>
+            </details>
+            <dl class="request-brief" aria-live="polite">
+              <dt>Context</dt><dd id="request-context"></dd>
+              <dt>What to expect</dt><dd id="request-expectation"></dd>
+            </dl>
+            <button class="primary" id="run" disabled><i class="play" aria-hidden="true"></i>Run agent</button>
+          </form>
+        </section>
+        <section class="panel inspector" aria-labelledby="inspector-title">
+          <header class="inspector-head"><h2 id="inspector-title">Run inspector</h2><span class="status" id="status" role="status">Ready</span></header>
+          <div class="tabs" aria-label="Inspector views">
+            <button id="trace-tab" aria-controls="trace-view" aria-pressed="true">Execution trace</button>
+            <button id="setup-tab" aria-controls="setup-view" aria-pressed="false">Agent setup</button>
+          </div>
+          <div id="trace-view">
+            <div id="empty">
+              <div class="route-preview" aria-hidden="true"><span class="route-node">Main</span><i></i><span class="route-node special">Safety</span><i></i><span class="route-node">Tool</span></div>
+              <h3>Ready to run</h3><p>Run the selected agent to see its execution trace.</p>
+            </div>
+            <div id="trace-body" hidden>
+              <div class="trace-tools"><span id="count"></span><label><input id="all" type="checkbox"> All events</label></div>
+              <ol id="timeline" aria-label="Run events" tabindex="0"></ol>
+            </div>
+            <div id="outcome" hidden aria-live="polite"></div>
+            <div id="review-bar" hidden>
+              <label for="feedback">Feedback for Self-Evolving (optional)</label>
+              <input id="feedback" placeholder="What should the agent do differently next time?">
+              <small>Review shares completed requests, cleared evidence and answers with Self-Evolving.</small>
+              <button class="link-button" id="review">Review completed runs</button>
+            </div>
+          </div>
+          <div id="setup-view" hidden>
+            <h3>Registered tool</h3><p id="tool-info"></p>
+            <h3>SDK configuration</h3><pre id="setup-code"></pre>
+            <h3>Safety policy</h3><pre id="policy-code"></pre>
+            <p>Source in the repository: <code>example/agents.mjs</code></p>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+  <noscript>Enable JavaScript to run the agent examples.</noscript>
+</body>
+</html>
